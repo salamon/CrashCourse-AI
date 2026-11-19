@@ -1,0 +1,37 @@
+# Crash Courses em IA
+
+Este é o primeiro curso do projeto Crash Courses. A proposta é aprender a usar ferramentas e conceitos de IA a partir de problemas concretos. Em cada módulo, começamos pelo porquê e pelas aplicações, passamos pela teoria essencial e colocamos a ideia em prática.
+
+O objetivo é construir uma base para entender quando usar cada abordagem, fazer um primeiro exemplo funcionar e saber o que aprofundar conforme seus próprios projetos.
+
+## Projetos
+
+Os projetos serão publicados aos poucos. MCP é o primeiro disponível.
+
+- [MCP](MCP/README.md)
+- LLMs
+- RAG
+- Agentes
+- Harnesses para agentes
+- Fine-tuning
+
+## Como começar
+
+Escolha um dos projetos disponíveis na lista. Abra o README do projeto para conhecer a proposta, leia os slides e siga as instruções para fazer os exemplos práticos.
+
+## Licença
+
+- **Material didático.** Os slides, PDFs e textos, incluindo os READMEs, estão sob a licença CC BY-NC-SA 4.0. Você pode usar, adaptar e compartilhar o material para fins não comerciais. Ao compartilhar, dê crédito ao autor, inclua um link para a licença e indique se fez alterações. Distribua adaptações sob a mesma licença ou outra permitida pelos termos da CC BY-NC-SA 4.0. Veja [LICENSE-CONTENT](LICENSE-CONTENT).
+- **Código e banco de demonstração.** Os exemplos, scripts e o banco fictício do laboratório (`MCP/example/loja.db`) estão sob a licença [MIT](LICENSE).
+
+Todo o conteúdo é fornecido como está, sem garantias.
+
+## Como contribuir
+
+Encontrou um erro ou tem uma sugestão? Abra uma issue ou envie um pull request. Ao contribuir, você concorda que sua contribuição seja distribuída sob a licença correspondente, CC BY-NC-SA 4.0 para o material didático e MIT para o código e o banco de demonstração.
+
+## Sobre a autoria
+
+Usei IA como apoio na elaboração do material. A curadoria dos tópicos e a escolha dos exemplos são minhas. Em várias rodadas de revisão, usei situações do meu trabalho e dúvidas de alunos e mentorados para ajustar o que explicar, em que ordem e com quais exemplos.
+
+**Nestor Salamon**
