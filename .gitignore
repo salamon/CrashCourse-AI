@@ -221,14 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-
-#own
-/DESC.txt
-ppt/
-/internal/
-*.db-journal
-*.db-wal
-*.db-shm
-/AGENTS.md
-/MCP/refs
