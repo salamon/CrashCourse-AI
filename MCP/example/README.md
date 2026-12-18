@@ -18,14 +18,20 @@ uma troca são exemplos conceituais dos slides.
 
 ## 1. Preparar o ambiente
 
-Você pode usar qualquer versão do Python a partir da 3.11. Para usar o
-[MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector),
+Você precisa do Git e pode usar qualquer versão do Python a partir da 3.11.
+Para usar o [MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector),
 instale também uma versão compatível do Node.js (22.23.4+, 24.22.1+ ou 26.12.1+
 nas linhas suportadas), que inclui `npx`. A instalação das dependências Python
 e a primeira execução do Inspector precisam de internet.
 
-Abra um terminal na pasta `MCP/example` do repositório clonado e escolha uma
-das opções abaixo.
+Se ainda não tiver uma cópia do repositório, clone-o com o Git.
+
+```bash
+git clone https://github.com/salamon/CrashCourse-AI.git
+```
+
+Abra um terminal na pasta `CrashCourse-AI/MCP/example` e escolha uma das opções
+abaixo.
 
 ### Opção A — Conda
 
@@ -81,19 +87,26 @@ O exemplo usa o SDK Python MCP **2.3.0** e tem como referência a especificaçã
 
 ## 2. Descobrir e chamar a ferramenta no Inspector
 
-Abra [server.py](server.py) e localize `consultar_pedido`. Em seguida, inicie o
-MCP Inspector para chamar a ferramenta diretamente, sem modelo ou chave de API.
+Abra [server.py](server.py) e localize `consultar_pedido`. Para conferir a
+inicialização, execute `python server.py`. O servidor aguarda mensagens por
+`stdio`. Pressione Ctrl+C para encerrar esse processo antes de iniciar o
+Inspector, que abre sua própria conexão com o servidor.
+
+Inicie o MCP Inspector para chamar a ferramenta diretamente, sem modelo ou chave
+de API.
 
 ```bash
 npx @modelcontextprotocol/inspector@2.16.0 python server.py --protocol-era modern
 ```
 
-Abra o endereço exibido no terminal e conecte ao server, se solicitado.
-Na seção **Tools**, liste as ferramentas, selecione `consultar_pedido` e informe
-`numero` igual a `42`.
+Se o `npx` pedir confirmação para instalar o Inspector pela primeira vez,
+confirme. Abra o endereço exibido no terminal. Na aba **Servers**, ative a
+conexão **python**. Em **Tools**, selecione `consultar_pedido`, informe `42`
+no campo do número do pedido e clique em **Execute Tool**.
 
-Na aba **Protocol**, confira a revisão `2026-07-28`, a descoberta com
-`server/discover` e o campo `_meta` nas requisições.
+Em **Servers → Connection Info**, confira a revisão `2026-07-28` e as
+capacidades recebidas na descoberta do servidor. No painel **Protocol**, expanda
+uma chamada `tools/call` para ver o campo `_meta` da requisição.
 
 O resultado estruturado esperado é:
 
