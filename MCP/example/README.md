@@ -18,15 +18,20 @@ uma troca são exemplos conceituais dos slides.
 
 ## 1. Preparar o ambiente
 
-Requisitos: Conda, Python 3.11 ou superior e Node.js compatível com o
-[MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector)
-(22.23.4+, 24.22.1+ ou 26.12.1+ nas linhas suportadas). Node.js inclui `npx`.
-A primeira execução do Inspector precisa de internet para baixar suas dependências.
+Você pode usar qualquer versão do Python a partir da 3.11. Para usar o
+[MCP Inspector](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector),
+instale também uma versão compatível do Node.js (22.23.4+, 24.22.1+ ou 26.12.1+
+nas linhas suportadas), que inclui `npx`. A instalação das dependências Python
+e a primeira execução do Inspector precisam de internet.
 
-Abra um terminal na pasta `MCP/example` do repositório clonado.
+Abra um terminal na pasta `MCP/example` do repositório clonado e escolha uma
+das opções abaixo.
 
-Use um ambiente Conda para o repositório. Você pode reutilizá-lo nos demais
-tópicos. Se ainda não o criou:
+### Opção A — Conda
+
+No Windows, use o Anaconda Prompt ou um terminal já configurado para o Conda.
+Se ainda não tiver um ambiente para o repositório, crie um com Python 3.13.
+Você pode reutilizá-lo nos demais tópicos.
 
 ```powershell
 conda create -n crashcourse-ai python=3.13
@@ -39,8 +44,37 @@ conda activate crashcourse-ai
 python -m pip install -r requirements.txt
 ```
 
-No Windows, use o Anaconda Prompt ou um terminal já configurado para o Conda.
-Mantenha o ambiente ativado nos próximos comandos.
+### Opção B — venv
+
+Crie um ambiente na pasta `.venv`. Em macOS ou Linux, use `python3` para
+criá-lo caso o comando `python` ainda não esteja disponível.
+
+```bash
+python -m venv .venv
+```
+
+No Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Se o PowerShell bloquear a ativação, use o Prompt de Comando do Windows:
+
+```cmd
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+```
+
+Em macOS ou Linux (Bash ou Zsh):
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Mantenha o ambiente escolhido ativado nos próximos comandos.
 
 O exemplo usa o SDK Python MCP **2.3.0** e tem como referência a especificação
 **2026-07-28**. A compatibilidade com versões anteriores depende do host e do SDK.
@@ -77,8 +111,8 @@ um erro com `isError: true` e informa que o pedido não foi encontrado.
 
 ## 3. Alterar o pedido e consultar de novo
 
-Com o Inspector ainda aberto, use outro terminal na pasta `MCP/example`, com o
-ambiente `crashcourse-ai` ativado. Altere o status do pedido 42 no banco:
+Com o Inspector ainda aberto, use outro terminal na pasta `MCP/example` e
+ative o ambiente escolhido no passo 1. Altere o status do pedido 42 no banco:
 
 ```bash
 python -c "import sqlite3; c = sqlite3.connect('loja.db'); c.execute('UPDATE pedidos SET status = ? WHERE numero = ?', ('entregue', 42)); c.commit(); c.close()"
@@ -124,8 +158,8 @@ A configuração usa um comando para iniciar o processo.
 
 1. Abra a pasta do repositório clonado no VS Code e entre no GitHub Copilot.
    [Configuração do Copilot no VS Code](https://code.visualstudio.com/docs/setup/copilot).
-2. Em um terminal com `crashcourse-ai` ativado, obtenha o caminho completo do
-   Python que tem o SDK MCP instalado:
+2. No terminal com o ambiente escolhido no passo 1 ativado, obtenha o caminho
+   completo do Python que tem o SDK MCP instalado:
 
    ```bash
    python -c "import sys; print(sys.executable)"
@@ -139,9 +173,11 @@ A configuração usa um comando para iniciar o processo.
    [Referência da configuração MCP do Copilot](https://code.visualstudio.com/docs/agents/reference/mcp-configuration#configuration-file).
 4. Cole o JSON abaixo e substitua os dois caminhos pelos da sua máquina.
    Use em `command` o caminho mostrado no passo 2 e em `args` o caminho completo
-   de `MCP/example/server.py`. No Windows, você pode escrever os caminhos com
-   `/` no JSON, como no exemplo. Se o arquivo já tem um objeto `mcpServers`,
-   acrescente a entrada `pedidos` dentro dele.
+   de `MCP/example/server.py`. Com `venv`, o executável costuma ficar em
+   `MCP/example/.venv/Scripts/python.exe` no Windows ou em
+   `MCP/example/.venv/bin/python` no macOS e no Linux. No Windows, você pode
+   escrever os caminhos com `/` no JSON, como no exemplo. Se o arquivo já tem
+   um objeto `mcpServers`, acrescente a entrada `pedidos` dentro dele.
 
    ```json
    {
