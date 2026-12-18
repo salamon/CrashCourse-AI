@@ -1,6 +1,6 @@
 # CrashCourse-AI
 
-Este é o primeiro curso do CrashCourse. A proposta é aprender a usar ferramentas e conceitos de IA a partir de problemas concretos. Cada módulo é organizado em torno de um projeto. Começamos pelo problema e pelas aplicações, passamos pela teoria essencial e colocamos a ideia em prática.
+Este é o primeiro curso do Crash Course em IA. A proposta é aprender a usar ferramentas e conceitos de IA a partir de problemas concretos. Cada módulo é organizado em torno de um projeto. Começamos pelo problema e pelas aplicações, passamos pela teoria essencial e colocamos a ideia em prática.
 
 Você vai entender quando usar cada abordagem e fazer um primeiro exemplo funcionar. Com essa base, poderá seguir por conta própria nos seus projetos depois do curso.
 
