@@ -9,11 +9,11 @@ Você vai entender quando usar cada abordagem e fazer um primeiro exemplo funcio
 Os tópicos serão publicados aos poucos. MCP é o primeiro disponível.
 
 - [MCP](MCP/README.md)
-- LLMs
-- RAG
-- Agentes
-- Harnesses para agentes
-- Fine-tuning
+- LLMs (em breve)
+- RAG (em breve)
+- Agentes (em breve)
+- Harnesses para agentes (em breve)
+- Fine-tuning (em breve)
 
 ## Como começar
 
