@@ -25,13 +25,14 @@ A primeira execução do Inspector precisa de internet para baixar suas dependê
 
 Abra um terminal na pasta `MCP/example` do repositório clonado.
 
-Use o ambiente Conda compartilhado pelas aulas. Se ainda não o criou:
+Use um ambiente Conda para o repositório. Você pode reutilizá-lo nos demais
+tópicos. Se ainda não o criou:
 
 ```powershell
 conda create -n crashcourse-ai python=3.13
 ```
 
-Ative o ambiente e instale as dependências deste módulo:
+Ative o ambiente e instale as dependências do laboratório:
 
 ```bash
 conda activate crashcourse-ai
